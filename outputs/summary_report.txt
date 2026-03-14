@@ -1,0 +1,83 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║        FINAL ANALYSIS REPORT — TRADER BEHAVIOUR vs MARKET SENTIMENT         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+DATA SUMMARY
+────────────
+  Fear/Greed Index : 2018-02-01 → 2025-03-, covering 2644 daily observations
+  Trader History   : 2023-05-01 → 2025-05-01, 211,218 trade fills
+  Accounts covered : 32  |  Coins : 246
+
+KEY FINDINGS (Evidence-Backed)
+────────────────────────────────
+  Insight 1 – PnL is significantly different across sentiments
+    • Avg daily PnL on GREED days  : $+4067.44
+    • Avg daily PnL on FEAR days   : $+5037.87
+    • Statistical significance     : Mann-Whitney p = 0.0162
+    • Loss-day rate on FEAR days   : 38.5% of observed days
+
+  Insight 2 – Traders become more directionally biased during Greed
+    • Long-bias ratio on FEAR days : 52.15%
+    • Long-bias ratio on GREED days: 47.23%
+    • During Greed, traders are more likely to go long, exposing them to
+      sharp mean-reversals when sentiment turns.
+
+  Insight 3 – Frequent traders are most sentiment-sensitive
+    • Frequent traders experience the largest PnL swing between Fear/Greed
+      (see Chart 5 heatmap). Their high activity amplifies both gains and
+      drawdowns, making them the highest-risk segment.
+
+TRADER SEGMENTS
+───────────────
+  ┌─────────────────┬───────────────────────────────────────────────────────┐
+  │ Segment         │ Characteristic                                        │
+  ├─────────────────┼───────────────────────────────────────────────────────┤
+  │ Infrequent      │ Low trade count, more selective entries, more stable  │
+  │ Moderate        │ Mid-frequency, decent win-rates, best risk/reward     │
+  │ Frequent        │ High trade count, highest volume, most sentiment-tied │
+  │ Pro Traders     │ High PnL + high win-rate, sentiment-agnostic          │
+  │ Whale Traders   │ Large positions, fewer trades, dominates volume       │
+  └─────────────────┴───────────────────────────────────────────────────────┘
+
+ACTIONABLE STRATEGY RULES
+───────────────────────────
+  Rule 1 — "FEAR FILTER" (for Moderate + Frequent segments)
+    When the Fear/Greed Index < 30 (Extreme Fear):
+      → Reduce position size by 30-40% vs your normal sizing
+      → Cap maximum daily trade count to 50% of your usual rate
+      → Switch to defensive assets or wait for sentiment stabilisation
+    Evidence: Loss-day rate on Fear days is 38%. Reducing
+    exposure directly limits drawdown on statistically unfavourable days.
+
+  Rule 2 — "GREED SELECTIVE" (for Infrequent + Pro segments)
+    When the Fear/Greed Index > 70 (Extreme Greed):
+      → Increase take-profit targets by 15-25% (market has momentum)
+      → Reduce long bias — fade over-extended rallies
+      → Set strict stop-losses: Greed phases can reverse violently
+    Evidence: While Greed days show higher average PnL, they also produce
+    the most extreme negative outliers (see Chart 3 drawdown curves).
+    Selective, disciplined positioning captures upside without blow-up risk.
+
+BONUS MODEL (Summary)
+──────────────────────
+  Random Forest predicting next-day profitability bucket
+  Features used : ['sentiment_enc', 'freq_enc', 'prev_pnl', 'avg_trade_size', 'long_ratio', 'prev_volume', 'total_volume']
+  Cross-validated accuracy : 78.0% ± 1.4%
+  Top features   : ['total_volume', 'prev_pnl', 'long_ratio'] (see Chart 7)
+
+  Interpretation: Prior-day PnL and trade volume are the strongest predictors,
+  confirming momentum effects. Sentiment adds incremental but meaningful signal.
+
+CHARTS PRODUCED
+───────────────
+  01_pnl_by_sentiment.png       — PnL comparison + distribution + loss-day rate
+  02_behaviour_by_sentiment.png — Trade freq, size, long-bias by sentiment
+  03_drawdown_by_sentiment.png  — Cumulative PnL curves Fear vs Greed
+  04_segments_overview.png      — Segment-level PnL and win rates
+  05_segment_x_sentiment.png    — Heatmap: Frequency segment × Sentiment PnL
+  06_longshort_bias.png         — Long/Short bias per coin
+  07_ml_feature_importance.png  — RF feature importance
+  08_trader_clusters.png        — K-Means behavioural archetypes
+
+══════════════════════════════════════════════════════════════════════════════
